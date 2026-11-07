@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#87ff88">
+<title>Templates Store</title>
+<style>
+:root{--green:#87ff88;--ink:#17251a;--glass:rgba(255,255,255,.68)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Comic Sans MS','Comic Sans','Chalkboard SE','Comic Neue',cursive,sans-serif;background:linear-gradient(135deg,#87ff88 0%,#c9ffd0 55%,#eaffec 100%);min-height:100vh;color:var(--ink)}
+button{font:inherit;cursor:pointer;border:0}
+.hidden{display:none!important}
+@keyframes enter{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+header{position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:16px 6%;background:rgba(255,255,255,.48);backdrop-filter:blur(16px);border-bottom:1px solid #ffffffa8}
+.logo{font-size:23px;font-weight:bold}
+.cart-button,.back-button{background:var(--glass);padding:11px 17px;border-radius:13px;box-shadow:0 5px 18px #18351a12}
+.cart-button{position:relative}.badge{position:absolute;right:-7px;top:-8px;background:#ef4444;color:white;border-radius:50%;min-width:22px;height:22px;display:grid;place-items:center;font: bold 12px sans-serif;padding:0 5px}
+.container{width:min(1150px,90%);margin:auto}
+.home{text-align:center;padding:76px 0;animation:enter .65s ease}
+h1{font-size:clamp(38px,7vw,62px);margin-bottom:12px}
+.subtitle{color:#35533a;margin-bottom:48px}
+.categories{display:flex;justify-content:center;flex-wrap:wrap;gap:22px}
+.category-card,.product-card{background:var(--glass);backdrop-filter:blur(14px);border:1px solid #ffffffb8;box-shadow:0 9px 28px #1b47201c}
+.category-card{width:180px;height:180px;border-radius:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;transition:.3s;cursor:pointer}
+.category-card:hover,.product-card:hover{transform:translateY(-10px) scale(1.04);box-shadow:0 20px 38px #1b472033}
+.category-card .icon{font-size:52px}.category-card h3{font-size:18px}
+.inner-page{display:none;padding:36px 0 75px}.inner-page.active{display:block;animation:enter .45s ease}
+.back-button{margin-bottom:30px}.back-button:hover{background:white}
+.page-title{text-align:center;font-size:clamp(27px,5vw,38px);margin-bottom:35px}
+.products-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:25px}
+.product-card{border-radius:20px;padding:18px;display:flex;flex-direction:column;transition:.3s}
+.preview-box{height:150px;border-radius:15px;background:linear-gradient(135deg,#d9ffe0,#f4fff5);display:grid;place-items:center;font-size:55px;margin-bottom:17px}
+.product-card h3{font-size:20px;margin-bottom:8px}.price{color:#d62828;font-weight:bold;font-size:19px;margin-bottom:17px}
+.product-actions{display:flex;gap:10px;margin-top:auto}
+.preview-button,.add-button{flex:1;text-align:center;text-decoration:none;padding:11px 8px;border-radius:10px;font-size:14px}
+.preview-button{background:#e5e7eb;color:#222}.add-button{background:#17251a;color:white}.add-button:hover{background:#315d37}
+footer{text-align:center;padding:25px;color:#31533a;font-size:14px}
+.modal-overlay{display:none;position:fixed;inset:0;background:#10241480;backdrop-filter:blur(5px);z-index:30;justify-content:center;align-items:center;padding:15px}
+.modal-overlay.show{display:flex;animation:enter .25s}
+.cart-modal{width:min(500px,100%);max-height:85vh;overflow:auto;background:#fafffa;border-radius:22px;padding:24px;box-shadow:0 25px 70px #0003;animation:enter .3s}
+.cart-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}.close-button{width:36px;height:36px;border-radius:50%;background:#e9eee9;font-size:22px}
+.cart-items{display:flex;flex-direction:column;gap:11px}.cart-item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px;background:#edf5ed;border-radius:12px}.cart-item h4{font-size:15px}.cart-item p{color:#d62828;font-weight:bold;margin-top:4px}.remove-button{background:#ef4444;color:white;padding:8px 10px;border-radius:8px}
+.empty-cart{text-align:center;padding:28px;color:#667366}.cart-total{display:flex;justify-content:space-between;border-top:1px solid #dce5dc;padding-top:17px;margin-top:18px;font-size:19px;font-weight:bold}
+.checkout-button{width:100%;padding:15px;margin-top:18px;border-radius:12px;background:#22c55e;color:white;font-weight:bold;font-size:16px}.checkout-button:disabled{background:#aab5aa;cursor:not-allowed}
+@media(max-width:600px){header{padding:14px 5%}.logo{font-size:19px}.category-card{width:145px;height:145px}.category-card .icon{font-size:42px}.category-card h3{font-size:15px}.home{padding:52px 0}.products-grid{grid-template-columns:1fr}.product-card:hover{transform:translateY(-4px)}}
+</style>
+</head>
+<body>
+<header><div class="logo">🛍 Templates Store</div><button class="cart-button" onclick="toggleCart()">🛒 Cart <span class="badge" id="cart-count">0</span></button></header>
+<main class="container">
+<section class="home" id="home"><h1>Templates Store</h1><p class="subtitle">Discover beautiful and professional templates</p>
+<div class="categories">
+<div class="category-card" onclick="openPage('powerpoint')"><span class="icon">📊</span><h3>PowerPoint</h3></div>
+<div class="category-card" onclick="openPage('excel')"><span class="icon">📈</span><h3>Excel</h3></div>
+<div class="category-card" onclick="openPage('word')"><span class="icon">📝</span><h3>Word</h3></div>
+<div class="category-card" onclick="openPage('logo')"><span class="icon">🎨</span><h3>Logo</h3></div>
+<div class="category-card" onclick="openPage('pdf')"><span class="icon">📄</span><h3>PDF</h3></div>
+</div></section>
+<div id="pages"></div>
+</main>
+<footer>© 2026 Templates Store. All Rights Reserved.</footer>
+<div class="modal-overlay" id="cart-modal" onclick="handleOverlayClick(event)"><div class="cart-modal">
+<div class="cart-header"><h2>🛒 Your Cart</h2><button class="close-button" onclick="toggleCart()" aria-label="Close">×</button></div>
+<div class="cart-items" id="cart-items"></div>
+<div class="cart-total"><span>Total:</span><span id="cart-total">$0.00</span></div>
+<button class="checkout-button" id="checkout-button" onclick="checkout()">Proceed to Checkout</button>
+</div></div>
+<script>
+// Product catalog: replace these sample paths with your own files in the files/ folder.
+const catalog={
+powerpoint:{title:'📊 PowerPoint Templates',items:[
+['Modern Business',12,'📊','files/modern-business.pptx'],['Creative Pitch',15,'🚀','files/creative-pitch.pptx'],['Education Slides',9,'🎓','files/education-slides.pptx']]},
+excel:{title:'📈 Excel Templates',items:[
+['Financial Dashboard',10,'📈','files/financial-dashboard.xlsx'],['Budget Planner',7,'💰','files/budget-planner.xlsx']]},
+word:{title:'📝 Word Templates',items:[
+['Professional Resume',8,'📄','files/professional-resume.docx'],['Business Report',11,'📑','files/business-report.docx']]},
+logo:{title:'🎨 Logo Templates',items:[
+['Minimal Logo',20,'✨','files/minimal-logo.png'],['Gaming Logo',25,'🔥','files/gaming-logo.png']]},
+pdf:{title:'📄 PDF Templates',items:[
+['Study Planner',5,'📚','files/study-planner.pdf'],['Project Planner',6,'📋','files/project-planner.pdf']]}
+};
+const pages=document.getElementById('pages');
+// Build category pages from the catalog to keep product information in one place.
+for(const [id,category] of Object.entries(catalog)){
+ const section=document.createElement('section');section.className='inner-page';section.id=id;
+ section.innerHTML='<button class="back-button" onclick="goHome()">← Back to Home</button><h2 class="page-title"></h2><div class="products-grid"></div>';
+ section.querySelector('h2').textContent=category.title;
+ const grid=section.querySelector('.products-grid');
+ category.items.forEach(([name,price,icon,file])=>{
+  const card=document.createElement('article');card.className='product-card';
+  const preview=document.createElement('div');preview.className='preview-box';preview.textContent=icon;
+  const title=document.createElement('h3');title.textContent=name;
+  const cost=document.createElement('p');cost.className='price';cost.textContent='$'+price.toFixed(2);
+  const actions=document.createElement('div');actions.className='product-actions';
+  const link=document.createElement('a');link.className='preview-button';link.href=file;link.textContent='Preview';link.setAttribute('download','');
+  const add=document.createElement('button');add.className='add-button';add.textContent='Add to Cart';add.addEventListener('click',()=>addToCart(name,price));
+  actions.append(link,add);card.append(preview,title,cost,actions);grid.append(card);
+ });
+ pages.append(section);
+}
+let cart=[];
+function openPage(pageId){
+ document.getElementById('home').classList.add('hidden');
+ document.querySelectorAll('.inner-page').forEach(p=>p.classList.remove('active'));
+ const page=document.getElementById(pageId);if(!page){goHome();return}
+ page.classList.add('active');window.scrollTo({top:0,behavior:'smooth'});
+}
+function goHome(){
+ document.getElementById('home').classList.remove('hidden');
+ document.querySelectorAll('.inner-page').forEach(p=>p.classList.remove('active'));
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+function addToCart(name,price){
+ if(cart.some(item=>item.name===name)){alert('This product is already in your cart!');return}
+ cart.push({name,price});updateCartUI();alert(name+' added to cart!');
+}
+function removeFromCart(index){cart.splice(index,1);updateCartUI()}
+function updateCartUI(){
+ const items=document.getElementById('cart-items');items.replaceChildren();
+ document.getElementById('cart-count').textContent=cart.length;
+ const total=cart.reduce((sum,item)=>sum+item.price,0);
+ document.getElementById('cart-total').textContent='$'+total.toFixed(2);
+ document.getElementById('checkout-button').disabled=cart.length===0;
+ if(!cart.length){const empty=document.createElement('div');empty.className='empty-cart';empty.textContent='Your cart is empty!';items.append(empty);return}
+ cart.forEach((item,index)=>{
+  const row=document.createElement('div');row.className='cart-item';
+  const info=document.createElement('div');const title=document.createElement('h4');title.textContent=item.name;
+  const price=document.createElement('p');price.textContent='$'+item.price.toFixed(2);info.append(title,price);
+  const remove=document.createElement('button');remove.className='remove-button';remove.textContent='Remove';remove.addEventListener('click',()=>removeFromCart(index));
+  row.append(info,remove);items.append(row);
+ });
+}
+function toggleCart(){document.getElementById('cart-modal').classList.toggle('show');updateCartUI()}
+function handleOverlayClick(event){if(event.target.id==='cart-modal')document.getElementById('cart-modal').classList.remove('show')}
+function checkout(){
+ if(!cart.length)return;
+ const total=cart.reduce((sum,item)=>sum+item.price,0);
+ alert('Demo checkout successful! 🎉\nTotal: $'+total.toFixed(2)+'\nThis is a simulation; no real payment was processed.');
+ cart=[];updateCartUI();document.getElementById('cart-modal').classList.remove('show');
+}
+document.addEventListener('keydown',event=>{if(event.key==='Escape')document.getElementById('cart-modal').classList.remove('show')});
+updateCartUI();
+</script>
+</body>
+</html>
