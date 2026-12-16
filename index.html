@@ -14,7 +14,7 @@
 @media(max-width:650px){.stats{grid-template-columns:repeat(2,1fr)}.grid-two{grid-template-columns:1fr}.levels{grid-template-columns:1fr}.lesson-grid,.vocab-list{grid-template-columns:1fr}.welcome{padding:23px;display:block}.welcome .cta{margin-top:17px}.topbar{height:65px}.section-title h1{font-size:22px}.stat{padding:13px}.stat strong{font-size:18px}.quiz-box{padding:18px}}
 </style>
 </head>
-<body>
+<body class="dark">
 <div class="layout">
 <aside class="sidebar">
  <div class="brand"><div class="brand-mark">A</div><div><strong>Astronomical English</strong><small>Learn English, explore the world</small></div></div>
@@ -84,7 +84,9 @@
 </div>
 <nav class="mobile-nav" id="mobileNav"><button class="active" data-page="home"><span>⌂</span>خانه</button><button data-page="courses"><span>▤</span>دوره‌ها</button><button data-page="vocabulary"><span>文</span>لغات</button><button data-page="quiz"><span>✓</span>آزمون</button><button data-page="profile"><span>◎</span>پروفایل</button></nav>
 <script>
-const $=id=>document.getElementById(id);\nfunction applyTheme(mode){document.body.classList.toggle('dark',mode==='dark');$('themeToggle').textContent=mode==='dark'?'☀':'☾';$('themeToggle').title=mode==='dark'?'فعال‌کردن حالت روشن':'فعال‌کردن حالت تاریک';document.querySelector('meta[name="theme-color"]').content=mode==='dark'?'#0c1716':'#08b99a'}\nfunction toggleTheme(){const next=document.body.classList.contains('dark')?'light':'dark';localStorage.setItem('ae-theme',next);applyTheme(next)}
+const $=id=>document.getElementById(id);
+function applyTheme(mode){document.body.classList.toggle('dark',mode==='dark');$('themeToggle').textContent=mode==='dark'?'☀':'☾';$('themeToggle').title=mode==='dark'?'فعال‌کردن حالت روشن':'فعال‌کردن حالت تاریک';document.querySelector('meta[name="theme-color"]').content=mode==='dark'?'#0c1716':'#08b99a'}
+function toggleTheme(){const next=document.body.classList.contains('dark')?'light':'dark';localStorage.setItem('ae-theme',next);applyTheme(next)}
 const titles={home:'داشبورد یادگیری',courses:'دوره‌های آموزشی',vocabulary:'آموزش لغات',grammar:'گرامر انگلیسی',speaking:'مکالمه انگلیسی',listening:'تمرین شنیداری',quiz:'آزمون و تمرین',profile:'پروفایل من'};
 function showPage(name){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id==='page-'+name));document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===name));$('topTitle').textContent=titles[name]||'Astronomical English';window.scrollTo({top:0,behavior:'smooth'});if(name==='profile')updateStats()}
 document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
@@ -96,7 +98,13 @@ function updateStats(){const n=progress.done.length,w=progress.saved.length;['xp
 function touchDay(){const d=new Date().toISOString().slice(0,10);if(progress.last!==d){const prev=new Date();prev.setDate(prev.getDate()-1);progress.streak=progress.last===prev.toISOString().slice(0,10)?progress.streak+1:1;progress.last=d}}
 function renderLessons(level){$('lessonHeading').textContent='درس‌های سطح '+level;$('lessonGrid').innerHTML=lessons[level].map((l,i)=>'<div class="lesson"><div class="num">'+(i+1).toString().padStart(2,'0')+'</div><div><b>'+l+'</b><small>'+level+' · درس '+(i+1)+'</small></div><button onclick="openLessonByName(\''+level+'\','+i+')">'+(progress.done.includes(level+'-'+i)?'مرور':'شروع')+'</button></div>').join('')}
 function openLessonByName(level,i){openLesson(i,level)}
-function openLesson(i,level='A1'){const name=lessons[level][i]||'درس';const key=level+'-'+i;const info={ 'سلام و احوال‌پرسی':'Hello = سلام · Good morning = صبح بخیر · How are you? = حالت چطور است؟','فعل to be':'I am · You are · He is · She is · It is · We are · They are','معرفی خود':'My name is Sara. = اسم من سارا است. · I am a student. = من دانش‌آموز هستم.','الفبای انگلیسی':'زبان انگلیسی ۲۶ حرف دارد؛ از A تا Z. هر حرف شکل بزرگ و کوچک دارد.'};alert('درس: '+name+'\n\n'+(info[name]||'این درس شامل آموزش واژگان، مثال و تمرین خواهد بود.\n\nبرای نمونه: I learn English every day. = من هر روز انگلیسی یاد می‌گیرم.')+'\n\nبا مطالعه این درس، آن را تکمیل کن.');if(!progress.done.includes(key)){progress.done.push(key);progress.xp+=20;touchDay();persist()}}
+function openLesson(i,level='A1'){const name=lessons[level][i]||'درس';const key=level+'-'+i;const info={ 'سلام و احوال‌پرسی':'Hello = سلام · Good morning = صبح بخیر · How are you? = حالت چطور است؟','فعل to be':'I am · You are · He is · She is · It is · We are · They are','معرفی خود':'My name is Sara. = اسم من سارا است. · I am a student. = من دانش‌آموز هستم.','الفبای انگلیسی':'زبان انگلیسی ۲۶ حرف دارد؛ از A تا Z. هر حرف شکل بزرگ و کوچک دارد.'};alert('درس: '+name+'
+
+'+(info[name]||'این درس شامل آموزش واژگان، مثال و تمرین خواهد بود.
+
+برای نمونه: I learn English every day. = من هر روز انگلیسی یاد می‌گیرم.')+'
+
+با مطالعه این درس، آن را تکمیل کن.');if(!progress.done.includes(key)){progress.done.push(key);progress.xp+=20;touchDay();persist()}}
 function renderVocab(){const q=($('wordSearch').value||'').toLowerCase();$('vocabList').innerHTML=vocab.filter(v=>(v[0]+' '+v[1]).toLowerCase().includes(q)).map(v=>'<div class="vocab"><div class="en">'+v[0]+'</div><div class="fa">'+v[1]+'</div><button title="شنیدن تلفظ" onclick="speak(\''+v[0]+'\')">🔊</button><button title="ذخیره لغت" onclick="saveWord(\''+v[0]+'\')">'+(progress.saved.includes(v[0])?'★':'☆')+'</button></div>').join('')||'<div class="empty">کلمه‌ای پیدا نشد.</div>'}
 function saveWord(w){if(!progress.saved.includes(w)){progress.saved.push(w);progress.xp+=2;touchDay();persist()}renderVocab()}
 function speak(t){if(!('speechSynthesis'in window)){alert('پخش صوت در این مرورگر پشتیبانی نمی‌شود.');return}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=.88;speechSynthesis.speak(u)}
@@ -111,6 +119,6 @@ function renderListening(){$('listenCount').textContent='تمرین '+(li+1)+' �
 function checkListening(i){const q=listens[li];$('listenFeedback').textContent=i===q[2]?'آفرین! درست شنیدی.':'یک بار دیگر گوش کن و دوباره تلاش کن.'}
 function nextListening(){li=(li+1)%listens.length;renderListening()}
 function resetProgress(){if(confirm('همه پیشرفت ذخیره‌شده پاک شود؟')){progress={xp:0,done:[],saved:[],streak:0,last:''};persist();renderVocab()}}
-applyTheme(localStorage.getItem('ae-theme')||'light');renderLessons('A1');renderVocab();renderQuiz();renderListening();updateStats();
+applyTheme(localStorage.getItem('ae-theme')||'dark');renderLessons('A1');renderVocab();renderQuiz();renderListening();updateStats();
 </script>
 </body></html>
