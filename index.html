@@ -51,18 +51,11 @@
 </section>
 <section class="page" id="page-vocabulary"><div class="section-title"><div><h1>آموزش لغات</h1><div class="muted">کلمات پرکاربرد را یاد بگیر و مرور کن.</div></div><span class="badge">VOCABULARY</span></div><div class="vocab-tools"><input id="wordSearch" placeholder="جست‌وجوی کلمه یا معنی..." oninput="renderVocab()"></div><div class="vocab-list" id="vocabList"></div></section>
 <section class="page" id="page-proverbs">
-<div class="section-title"><div><h1>ضرب‌المثل‌های انگلیسی</h1><div class="muted">با ضرب‌المثل‌های پرکاربرد انگلیسی آشنا شو.</div></div><span class="badge">PROVERBS</span></div>
+<div class="section-title"><div><h1>ضرب‌المثل‌ها و اصطلاحات انگلیسی</h1><div class="muted">اصطلاحات بامزه و پرکاربرد انگلیسی با معادل فارسی.</div></div><span class="badge">IDIOMS</span></div>
 <div class="grammar-list">
-<div class="grammar"><h3>1. Actions speak louder than words.</h3><p>معنی: عمل از حرف مهم‌تر است.</p><div class="example">به جای وعده دادن، با کارهایت نشان بده.</div></div>
-<div class="grammar"><h3>2. Better late than never.</h3><p>معنی: دیر رسیدن بهتر از هرگز نرسیدن است.</p></div>
-<div class="grammar"><h3>3. Practice makes perfect.</h3><p>معنی: کار نیکو کردن از پر کردن است.</p></div>
-<div class="grammar"><h3>4. Where there is a will, there is a way.</h3><p>معنی: خواستن توانستن است.</p></div>
-<div class="grammar"><h3>5. Don't judge a book by its cover.</h3><p>معنی: از روی ظاهر قضاوت نکن.</p></div>
-<div class="grammar"><h3>6. Two heads are better than one.</h3><p>معنی: یک عقل کافی نیست؛ هم‌فکری بهتر است.</p></div>
-<div class="grammar"><h3>7. The early bird catches the worm.</h3><p>معنی: سحرخیز باش تا کامروا شوی.</p></div>
-<div class="grammar"><h3>8. Every cloud has a silver lining.</h3><p>معنی: در دل هر سختی، امیدی وجود دارد.</p></div>
-<div class="grammar"><h3>9. Honesty is the best policy.</h3><p>معنی: صداقت بهترین راه است.</p></div>
-<div class="grammar"><h3>10. A friend in need is a friend indeed.</h3><p>معنی: دوست واقعی در روزهای سخت شناخته می‌شود.</p></div>
+<div class="grammar"><h3>1. No Pain, No Gain</h3><p>معنی: نابرده رنج، گنج میسر نمی‌شود.</p><div class="example">برای رسیدن به موفقیت باید تلاش کرد؛ این یکی به درد رفیق تنبلت می‌خورد! 😆</div></div>
+<div class="grammar"><h3>2. As Easy as a Piece of Cake</h3><p>معنی: عین آب خوردن؛ خیلی آسان.</p><div class="example">همان مفهوم «عین آب خوردن» خودمان، فقط خارجی‌ها کیک دوست دارند! 😂</div></div>
+<div class="grammar"><h3>3. Mum's the Word</h3><p>معنی: این راز بین خودمان بماند؛ به کسی نگو.</p><div class="example">تقریباً مثل «شتر دیدی، ندیدی» خودمان! 😂</div></div>
 </div></section>
 <section class="page" id="page-grammar"><div class="section-title"><div><h1>آموزش گرامر</h1><div class="muted">قواعد مهم زبان انگلیسی با توضیح فارسی و مثال.</div></div></div><div class="grammar-list">
 <div class="grammar"><h3>۱. فعل To Be (am / is / are)</h3><p>برای معرفی، توصیف و بیان وضعیت در زمان حال استفاده می‌شود. برای I از am، برای he/she/it از is و برای you/we/they از are استفاده می‌کنیم.</p><div class="example">I am a student. · She is happy. · They are friends.</div></div>
@@ -77,7 +70,7 @@
 <section class="page" id="page-quiz"><div class="section-title"><div><h1>آزمون و تمرین</h1><div class="muted">دانسته‌هایت را بسنج و امتیاز بگیر.</div></div></div><div class="quiz-box"><div class="quiz-meta"><span>QUICK QUIZ · A1</span><span id="quizCount">سؤال ۱ از ۵</span></div><div class="progress"><span id="quizProgress" style="width:20%"></span></div><div class="question" id="question">What is the meaning of "Apple"?</div><div class="answers" id="answers"></div><div class="feedback" id="feedback"></div><button class="btn" id="nextQuestion" onclick="nextQuestion()" disabled>سؤال بعدی ←</button></div></section>
 <section class="page" id="page-profile"><div class="section-title"><div><h1>پروفایل من</h1><div class="muted">گزارش مسیر یادگیری تو</div></div></div><div class="card profile-box"><div style="display:flex;align-items:center;gap:15px;margin-bottom:20px"><div class="avatar" style="width:60px;height:60px;font-size:23px">A</div><div><h2 style="margin:0">زبان‌آموز Astronomical</h2><span class="muted">عضو آکادمی Astronomical English</span></div></div><div class="profile-row"><span>سطح فعلی</span><b>A1 · مبتدی</b></div><div class="profile-row"><span>امتیاز XP</span><b id="profileXP">۰</b></div><div class="profile-row"><span>درس‌های تکمیل‌شده</span><b id="profileLessons">۰</b></div><div class="profile-row"><span>لغات ذخیره‌شده</span><b id="profileWords">۰</b></div><div class="profile-row"><span>روزهای پیاپی</span><b id="profileStreak">۰</b></div><p class="muted" style="line-height:2;margin-top:17px">اطلاعات پیشرفت این نسخه روی همین مرورگر ذخیره می‌شود. برای همگام‌سازی بین دستگاه‌ها، در نسخه بعدی می‌توان حساب کاربری و پایگاه داده اضافه کرد.</p><button class="btn btn-light" onclick="resetProgress()">بازنشانی پیشرفت</button></div></section>
 </div>
-<footer>Learn a little every day.<br><span style="display:inline-block;margin-top:6px;opacity:.8;direction:ltr;font-family:Inter,sans-serif">Version 1.3.5</span></footer>
+<footer>Learn a little every day.<br><span style="display:inline-block;margin-top:6px;opacity:.8;direction:ltr;font-family:Inter,sans-serif">Version 1.3.6</span></footer>
 </main>
 </div>
 <nav class="mobile-nav" id="mobileNav"><button class="active" data-page="home"><span>⌂</span>خانه</button><button data-page="vocabulary"><span>文</span>لغات</button><button data-page="proverbs"><span>❝</span>ضرب‌المثل</button><button data-page="quiz"><span>✓</span>آزمون</button><button data-page="profile"><span>◎</span>پروفایل</button></nav>
