@@ -21,11 +21,8 @@
  <div class="nav-label">منوی اصلی</div>
  <nav class="nav" id="sideNav">
   <button class="active" data-page="home"><span class="ico">⌂</span>داشبورد</button>
-  <button data-page="courses"><span class="ico">▤</span>دوره‌های آموزشی</button>
   <button data-page="vocabulary"><span class="ico">文</span>آموزش لغات</button>
   <button data-page="grammar"><span class="ico">✎</span>گرامر</button>
-  <button data-page="speaking"><span class="ico">◉</span>مکالمه</button>
-  <button data-page="listening"><span class="ico">♫</span>شنیداری</button>
   <button data-page="quiz"><span class="ico">✓</span>آزمون و تمرین</button>
   <button data-page="profile"><span class="ico">◎</span>پروفایل من</button>
  </nav>
@@ -35,7 +32,7 @@
 <header class="topbar"><div class="top-title" id="topTitle">داشبورد یادگیری</div><div class="top-actions"><button class="theme-toggle" id="themeToggle" type="button" aria-label="تغییر پوسته" title="تغییر حالت روشن و تاریک" onclick="toggleTheme()">☾</button><div class="streak">🔥 <span id="streakTop">۰</span> روز پیاپی</div><div class="avatar" id="avatarTop">A</div></div></header>
 <div class="content">
 <section class="page active" id="page-home">
- <div class="welcome"><div><h1>یادگیری انگلیسی را از همین‌جا شروع کن!</h1><p>قدم‌های کوچک امروز، پیشرفت بزرگ فرداست.<br>برای شروع، یکی از درس‌های پیشنهادی را انتخاب کن.</p></div><button class="cta" onclick="showPage('courses')">شروع یادگیری ←</button></div>
+ <div class="welcome"><div><h1>یادگیری انگلیسی را از همین‌جا شروع کن!</h1><p>قدم‌های کوچک امروز، پیشرفت بزرگ فرداست.<br>برای شروع، یکی از درس‌های پیشنهادی را انتخاب کن.</p></div></div>
  <div class="stats">
   <div class="stat"><div class="stat-icon">⚡</div><div><small>امتیاز تجربه</small><strong id="xpStat">۰ XP</strong></div></div>
   <div class="stat"><div class="stat-icon">📚</div><div><small>درس‌های تکمیل‌شده</small><strong id="lessonStat">۰</strong></div></div>
@@ -43,7 +40,7 @@
   <div class="stat"><div class="stat-icon">🔥</div><div><small>روزهای پیاپی</small><strong id="streakStat">۰</strong></div></div>
  </div>
  <div class="grid-two">
-  <div class="card"><div class="card-head"><h2>مسیر یادگیری من</h2><button class="text-link" onclick="showPage('courses')">همه دوره‌ها ←</button></div><div class="course-list">
+  <div class="card"><div class="card-head"><h2>مسیر یادگیری من</h2></div><div class="course-list">
    <div class="course"><div class="course-icon">🌱</div><div class="course-info"><b>سطح A1 · مبتدی</b><small>شروع یادگیری از پایه</small><div class="progress"><span id="courseProgress" style="width:0%"></span></div></div><b id="coursePercent">۰٪</b></div>
    <div class="course"><div class="course-icon">📖</div><div class="course-info"><b>واژگان روزمره</b><small>کلمات ضروری زندگی روزانه</small><div class="progress"><span id="vocabProgress" style="width:0%"></span></div></div><b id="vocabPercent">۰٪</b></div>
   </div></div>
@@ -51,14 +48,6 @@
  </div>
  <div class="card" style="margin-top:17px"><div class="card-head"><h2>برای امروز پیشنهاد می‌کنیم</h2><button class="text-link" onclick="showPage('quiz')">تمرین روزانه ←</button></div><div class="lesson-grid"><div class="lesson"><div class="num">01</div><div><b>سلام و احوال‌پرسی</b><small>Greetings · واژگان و مکالمه</small></div><button onclick="openLesson(0)">شروع</button></div><div class="lesson"><div class="num">02</div><div><b>فعل to be</b><small>Grammar · گرامر پایه</small></div><button onclick="showPage('grammar')">مشاهده</button></div></div></div>
 </section>
-<section class="page" id="page-courses"><div class="section-title"><div><h1>دوره‌های آموزشی</h1><div class="muted">از اولین کلمه تا مکالمه پیشرفته</div></div></div><div class="levels">
-<div class="level"><span class="badge">A1 · BEGINNER</span><h3>مبتدی</h3><p>الفبا، معرفی خود، اعداد، جملات ساده و مکالمات روزمره.</p><button class="btn" onclick="renderLessons('A1')">مشاهده درس‌ها</button></div>
-<div class="level"><span class="badge">A2 · ELEMENTARY</span><h3>مقدماتی</h3><p>توصیف افراد و مکان‌ها، گذشته ساده و موقعیت‌های آشنا.</p><button class="btn btn-light" onclick="renderLessons('A2')">مشاهده درس‌ها</button></div>
-<div class="level"><span class="badge">B1 · INTERMEDIATE</span><h3>متوسط</h3><p>بیان تجربه‌ها، برنامه‌ها، نظرات و مکالمات مستقل.</p><button class="btn btn-light" onclick="renderLessons('B1')">مشاهده درس‌ها</button></div>
-<div class="level"><span class="badge">B2 · UPPER</span><h3>متوسط رو به بالا</h3><p>متون پیچیده‌تر، بحث و گفتگو و گسترش دایره واژگان.</p><button class="btn btn-light" onclick="renderLessons('B2')">مشاهده درس‌ها</button></div>
-<div class="level"><span class="badge">C1 · ADVANCED</span><h3>پیشرفته</h3><p>درک متون طولانی، بیان دقیق و استفاده منعطف از زبان.</p><button class="btn btn-light" onclick="renderLessons('C1')">مشاهده درس‌ها</button></div>
-<div class="level"><span class="badge">C2 · PROFICIENT</span><h3>تسلط</h3><p>درک تقریباً کامل و استفاده دقیق و طبیعی از زبان انگلیسی.</p><button class="btn btn-light" onclick="renderLessons('C2')">مشاهده درس‌ها</button></div>
-</div><div class="card" style="margin-top:18px"><div class="card-head"><h2 id="lessonHeading">درس‌های سطح A1</h2><span class="muted">درس‌ها</span></div><div class="lesson-grid" id="lessonGrid"></div></div></section>
 <section class="page" id="page-vocabulary"><div class="section-title"><div><h1>آموزش لغات</h1><div class="muted">کلمات پرکاربرد را یاد بگیر و مرور کن.</div></div><span class="badge">VOCABULARY</span></div><div class="vocab-tools"><input id="wordSearch" placeholder="جست‌وجوی کلمه یا معنی..." oninput="renderVocab()"></div><div class="vocab-list" id="vocabList"></div></section>
 <section class="page" id="page-grammar"><div class="section-title"><div><h1>آموزش گرامر</h1><div class="muted">قواعد مهم زبان انگلیسی با توضیح فارسی و مثال.</div></div></div><div class="grammar-list">
 <div class="grammar"><h3>۱. فعل To Be (am / is / are)</h3><p>برای معرفی، توصیف و بیان وضعیت در زمان حال استفاده می‌شود. برای I از am، برای he/she/it از is و برای you/we/they از are استفاده می‌کنیم.</p><div class="example">I am a student. · She is happy. · They are friends.</div></div>
@@ -70,24 +59,18 @@
 <div class="grammar"><h3>۷. آینده با Will</h3><p>برای پیش‌بینی یا تصمیم لحظه‌ای می‌توانیم از will + شکل ساده فعل استفاده کنیم.</p><div class="example">I will call you tomorrow.</div></div>
 <div class="grammar"><h3>۸. حروف اضافه زمان (In / On / At)</h3><p>In برای ماه‌ها و سال‌ها، on برای روزها و تاریخ‌ها و at برای ساعت مشخص به کار می‌رود.</p><div class="example">in July · on Monday · at 7 o'clock</div></div>
 </div></section>
-<section class="page" id="page-speaking"><div class="section-title"><div><h1>مکالمه انگلیسی</h1><div class="muted">عبارت‌های کاربردی برای موقعیت‌های واقعی.</div></div></div><div class="grammar-list">
-<div class="grammar"><h3>سلام و احوال‌پرسی · Greetings</h3><p>سلام! حال شما چطور است؟</p><div class="example">A: Hello! How are you?<br>B: I'm fine, thank you. And you?<br>A: I'm great!</div><button class="text-link" onclick="speak('Hello! How are you? I am fine, thank you. And you?')">🔊 پخش مکالمه</button></div>
-<div class="grammar"><h3>معرفی خود · Introducing yourself</h3><p>برای گفتن نام، سن و محل زندگی.</p><div class="example">My name is Alex. · I am fourteen years old. · I live in Berlin.</div><button class="text-link" onclick="speak('My name is Alex. I am fourteen years old. I live in Berlin.')">🔊 شنیدن جملات</button></div>
-<div class="grammar"><h3>در کافه · At a café</h3><div class="example">A: Can I have a cup of tea, please?<br>B: Of course. Anything else?<br>A: No, thank you.</div><button class="text-link" onclick="speak('Can I have a cup of tea, please? Of course. Anything else? No, thank you.')">🔊 پخش مکالمه</button></div>
-</div></section>
-<section class="page" id="page-listening"><div class="section-title"><div><h1>تمرین شنیداری</h1><div class="muted">به جمله گوش بده و معنی آن را تشخیص بده.</div></div></div><div class="quiz-box"><div class="quiz-meta"><span>LISTENING PRACTICE</span><span id="listenCount">تمرین ۱ از ۳</span></div><div style="text-align:center;padding:25px"><div style="font-size:48px">🎧</div><h2 style="font-size:18px">به جمله انگلیسی گوش کن</h2><button class="btn" onclick="playListening()">▶ پخش صوت</button></div><div id="listenAnswers" class="answers"></div><div class="feedback" id="listenFeedback"></div><button class="btn btn-light" onclick="nextListening()">تمرین بعدی ←</button></div></section>
 <section class="page" id="page-quiz"><div class="section-title"><div><h1>آزمون و تمرین</h1><div class="muted">دانسته‌هایت را بسنج و امتیاز بگیر.</div></div></div><div class="quiz-box"><div class="quiz-meta"><span>QUICK QUIZ · A1</span><span id="quizCount">سؤال ۱ از ۵</span></div><div class="progress"><span id="quizProgress" style="width:20%"></span></div><div class="question" id="question">What is the meaning of "Apple"?</div><div class="answers" id="answers"></div><div class="feedback" id="feedback"></div><button class="btn" id="nextQuestion" onclick="nextQuestion()" disabled>سؤال بعدی ←</button></div></section>
 <section class="page" id="page-profile"><div class="section-title"><div><h1>پروفایل من</h1><div class="muted">گزارش مسیر یادگیری تو</div></div></div><div class="card profile-box"><div style="display:flex;align-items:center;gap:15px;margin-bottom:20px"><div class="avatar" style="width:60px;height:60px;font-size:23px">A</div><div><h2 style="margin:0">زبان‌آموز Astronomical</h2><span class="muted">عضو آکادمی Astronomical English</span></div></div><div class="profile-row"><span>سطح فعلی</span><b>A1 · مبتدی</b></div><div class="profile-row"><span>امتیاز XP</span><b id="profileXP">۰</b></div><div class="profile-row"><span>درس‌های تکمیل‌شده</span><b id="profileLessons">۰</b></div><div class="profile-row"><span>لغات ذخیره‌شده</span><b id="profileWords">۰</b></div><div class="profile-row"><span>روزهای پیاپی</span><b id="profileStreak">۰</b></div><p class="muted" style="line-height:2;margin-top:17px">اطلاعات پیشرفت این نسخه روی همین مرورگر ذخیره می‌شود. برای همگام‌سازی بین دستگاه‌ها، در نسخه بعدی می‌توان حساب کاربری و پایگاه داده اضافه کرد.</p><button class="btn btn-light" onclick="resetProgress()">بازنشانی پیشرفت</button></div></section>
 </div>
-<footer>© 2026 Astronomical English · Learn a little every day.<br><span style="display:inline-block;margin-top:6px;opacity:.8;direction:ltr;font-family:Inter,sans-serif">Version 1.3.2</span></footer>
+<footer>Learn a little every day.<br><span style="display:inline-block;margin-top:6px;opacity:.8;direction:ltr;font-family:Inter,sans-serif">Version 1.3.3</span></footer>
 </main>
 </div>
-<nav class="mobile-nav" id="mobileNav"><button class="active" data-page="home"><span>⌂</span>خانه</button><button data-page="courses"><span>▤</span>دوره‌ها</button><button data-page="vocabulary"><span>文</span>لغات</button><button data-page="quiz"><span>✓</span>آزمون</button><button data-page="profile"><span>◎</span>پروفایل</button></nav>
+<nav class="mobile-nav" id="mobileNav"><button class="active" data-page="home"><span>⌂</span>خانه</button><button data-page="vocabulary"><span>文</span>لغات</button><button data-page="quiz"><span>✓</span>آزمون</button><button data-page="profile"><span>◎</span>پروفایل</button></nav>
 <script>
 const $=id=>document.getElementById(id);
 function applyTheme(mode){document.body.classList.toggle('dark',mode==='dark');$('themeToggle').textContent=mode==='dark'?'☀':'☾';$('themeToggle').title=mode==='dark'?'فعال‌کردن حالت روشن':'فعال‌کردن حالت تاریک';document.querySelector('meta[name="theme-color"]').content=mode==='dark'?'#0c1716':'#08b99a'}
 function toggleTheme(){const next=document.body.classList.contains('dark')?'light':'dark';localStorage.setItem('ae-theme',next);applyTheme(next)}
-const titles={home:'داشبورد یادگیری',courses:'دوره‌های آموزشی',vocabulary:'آموزش لغات',grammar:'گرامر انگلیسی',speaking:'مکالمه انگلیسی',listening:'تمرین شنیداری',quiz:'آزمون و تمرین',profile:'پروفایل من'};
+const titles={home:'داشبورد یادگیری',vocabulary:'آموزش لغات',grammar:'گرامر انگلیسی',quiz:'آزمون و تمرین',profile:'پروفایل من'};
 function showPage(name){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id==='page-'+name));document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===name));$('topTitle').textContent=titles[name]||'Astronomical English';window.scrollTo({top:0,behavior:'smooth'});if(name==='profile')updateStats()}
 document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
 const vocab=[['hello','سلام'],['goodbye','خداحافظ'],['please','لطفاً'],['thank you','متشکرم'],['school','مدرسه'],['teacher','معلم'],['student','دانش‌آموز'],['book','کتاب'],['water','آب'],['friend','دوست'],['family','خانواده'],['happy','خوشحال'],['beautiful','زیبا'],['morning','صبح'],['learn','یاد گرفتن'],['curious','کنجکاو'],['important','مهم'],['journey','سفر'],['always','همیشه'],['question','سؤال'],['answer','پاسخ'],['apple','سیب'],['orange','پرتقال'],['bread','نان'],['breakfast','صبحانه'],['lunch','ناهار'],['dinner','شام'],['house','خانه'],['kitchen','آشپزخانه'],['bedroom','اتاق خواب'],['window','پنجره'],['door','در'],['street','خیابان'],['city','شهر'],['country','کشور'],['weather','آب‌وهوا'],['sunny','آفتابی'],['cloudy','ابری'],['rainy','بارانی'],['cold','سرد'],['warm','گرم'],['family','خانواده'],['mother','مادر'],['father','پدر'],['sister','خواهر'],['brother','برادر'],['child','کودک'],['people','مردم'],['name','نام'],['age','سن'],['work','کار'],['job','شغل'],['office','دفتر'],['computer','رایانه'],['phone','تلفن'],['music','موسیقی'],['movie','فیلم'],['read','خواندن'],['write','نوشتن'],['speak','صحبت کردن'],['listen','گوش دادن'],['travel','سفر کردن'],['beautiful','زیبا'],['interesting','جالب'],['easy','آسان'],['difficult','دشوار'],['early','زود'],['late','دیر'],['today','امروز'],['tomorrow','فردا'],['yesterday','دیروز'],['week','هفته'],['month','ماه'],['year','سال'],['minute','دقیقه'],['hour','ساعت'],['because','زیرا'],['before','قبل از'],['after','بعد از'],['between','بین'],['under','زیر'],['around','اطراف'],['different','متفاوت'],['together','باهم'],['remember','به خاطر سپردن'],['practice','تمرین'],['improve','بهبود دادن'],['understand','فهمیدن'],['choose','انتخاب کردن'],['begin','شروع کردن'],['finish','تمام کردن'],['usually','معمولاً'],['sometimes','گاهی'],['never','هرگز'],['often','اغلب']];
@@ -113,6 +96,6 @@ function renderListening(){$('listenCount').textContent='تمرین '+(li+1)+' �
 function checkListening(i){const q=listens[li];$('listenFeedback').textContent=i===q[2]?'آفرین! درست شنیدی.':'یک بار دیگر گوش کن و دوباره تلاش کن.'}
 function nextListening(){li=(li+1)%listens.length;renderListening()}
 function resetProgress(){if(confirm('همه پیشرفت ذخیره‌شده پاک شود؟')){progress={xp:0,done:[],saved:[],streak:0,last:''};persist();renderVocab()}}
-applyTheme(localStorage.getItem('ae-theme')||'dark');renderLessons('A1');renderVocab();renderQuiz();renderListening();updateStats();
+applyTheme(localStorage.getItem('ae-theme')||'dark');renderVocab();renderQuiz();updateStats();
 </script>
 </body></html>
